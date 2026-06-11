@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWENT — Cabinet d'Avocats · Paris, France</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0F1F35;
+  --navy-dark:#091422;
+  --gold:#C49A3C;
+  --gold-light:#D4AE5A;
+  --white:#FFFFFF;
+  --off:#F6F4F0;
+  --off2:#EFECE7;
+  --text:#1A1A1A;
+  --mid:#4A4A4A;
+  --muted:#888;
+  --border:rgba(0,0,0,0.1);
+  --max:1240px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 2.5rem}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--navy-dark);border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:68px}
+.logo{font-family:'EB Garamond',serif;font-size:1.5rem;font-weight:500;letter-spacing:.05em;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;list-style:none}
+.nav-links a{display:block;padding:0 1rem;height:68px;line-height:68px;color:rgba(255,255,255,.68);font-size:.78rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,.05)}
+.nav-btn{background:var(--gold);color:var(--white);padding:.58rem 1.4rem;font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;transition:background .2s;font-family:'Inter',sans-serif;white-space:nowrap}
+.nav-btn:hover{background:var(--gold-light)}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:rgba(255,255,255,.8);transition:transform .3s,opacity .3s}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mob-nav{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;z-index:199;background:var(--navy-dark);flex-direction:column;padding:2rem 2.5rem;gap:0;border-top:1px solid rgba(255,255,255,.07)}
+.mob-nav.show{display:flex}
+.mob-nav a{padding:1rem 0;color:rgba(255,255,255,.75);text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.05)}
+.mob-nav .mcta{margin-top:1.8rem;background:var(--gold);color:var(--white);padding:.9rem;text-align:center;font-weight:600;border-bottom:none}
+
+/* HERO */
+.hero{margin-top:68px;position:relative;height:calc(100vh - 68px);min-height:520px;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=1800&q=85') center/cover no-repeat}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,20,34,.97) 0%,rgba(9,20,34,.78) 55%,rgba(9,20,34,.35) 100%)}
+.hero-cnt{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 2.5rem;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:.7rem;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.hero-tag::before{content:'';width:26px;height:1px;background:var(--gold)}
+.hero h1{font-family:'EB Garamond',serif;font-size:clamp(2.6rem,5.5vw,5rem);font-weight:500;line-height:1.06;color:var(--white);max-width:620px;margin-bottom:1.6rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:.97rem;font-weight:300;line-height:1.85;color:rgba(255,255,255,.6);max-width:460px;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:var(--white);padding:.88rem 2rem;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:background .2s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-ghost{background:transparent;color:var(--white);padding:.88rem 2rem;font-size:.8rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.3);cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .2s,background .2s;display:inline-block}
+.btn-ghost:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.hero-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(9,20,34,.88);backdrop-filter:blur(6px);border-top:1px solid rgba(196,154,60,.2)}
+.hero-bar-inner{max-width:var(--max);margin:0 auto;padding:0 2.5rem;display:flex}
+.hstat{flex:1;padding:1.5rem 2rem 1.5rem 0;border-right:1px solid rgba(255,255,255,.07)}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:500;color:var(--gold);line-height:1}
+.hstat-l{font-size:.7rem;color:rgba(255,255,255,.42);margin-top:.28rem;letter-spacing:.05em}
+
+/* SHARED */
+.s-label{font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.65rem}
+.s-title{font-family:'EB Garamond',serif;font-size:clamp(1.85rem,3vw,2.8rem);font-weight:500;line-height:1.12;color:var(--text)}
+.s-title.w{color:var(--white)}
+.s-sub{font-size:.95rem;font-weight:300;line-height:1.85;color:var(--mid);max-width:580px;margin-top:.7rem}
+.s-sub.w{color:rgba(255,255,255,.52)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* PRACTICES */
+.practices{padding:5.5rem 0;background:var(--white)}
+.phead{margin-bottom:3rem}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.pcard{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer}
+.pcard-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease,filter .5s;filter:brightness(.52)}
+.pcard:hover .pcard-img{transform:scale(1.06);filter:brightness(.38)}
+.pcard-body{position:absolute;inset:0;padding:1.8rem;display:flex;flex-direction:column;justify-content:flex-end}
+.pcard-title{font-family:'EB Garamond',serif;font-size:1.3rem;font-weight:500;color:var(--white);line-height:1.2;margin-bottom:.45rem}
+.pcard-txt{font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.7;font-weight:300;max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .4s;opacity:0}
+.pcard:hover .pcard-txt{max-height:90px;opacity:1}
+.pcard-bar{width:26px;height:2px;background:var(--gold);margin-top:.75rem;transform:scaleX(0);transform-origin:left;transition:transform .35s ease .1s}
+.pcard:hover .pcard-bar{transform:scaleX(1)}
+
+/* ABOUT */
+.about{padding:5.5rem 0;background:var(--off)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5.5rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img{width:100%;height:500px;object-fit:cover;display:block}
+.about-badge{position:absolute;bottom:-1.2rem;right:-1.2rem;background:var(--navy);color:var(--white);padding:1.5rem 1.8rem;text-align:center;min-width:150px}
+.badge-n{font-family:'EB Garamond',serif;font-size:2.6rem;font-weight:500;color:var(--gold);line-height:1}
+.badge-l{font-size:.68rem;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-top:.25rem;text-transform:uppercase}
+.about-txt p{font-size:.95rem;line-height:1.9;color:var(--mid);margin-bottom:1.1rem;font-weight:300}
+.about-rule{width:38px;height:2px;background:var(--gold);margin:1.8rem 0}
+.about-feats{display:flex;flex-direction:column;gap:1.1rem}
+.afeat{display:flex;gap:.9rem;align-items:flex-start}
+.afeat-ic{width:34px;height:34px;flex-shrink:0;border:1px solid rgba(196,154,60,.3);display:flex;align-items:center;justify-content:center}
+.afeat-ic svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.afeat h4{font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+.afeat p{font-size:.8rem;color:var(--muted);line-height:1.6;margin:0}
+
+/* ── LEGAL TIPS — INTERACTIVE ── */
+.tips{padding:5.5rem 0;background:var(--white)}
+.tips-head{margin-bottom:2.5rem}
+/* Filter tabs */
+.tips-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.tfilter{padding:.5rem 1.2rem;border:1px solid var(--border);background:var(--white);font-family:'Inter',sans-serif;font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s,color .2s;color:var(--mid)}
+.tfilter:hover{border-color:var(--gold);color:var(--gold)}
+.tfilter.active{background:var(--navy);border-color:var(--navy);color:var(--white)}
+/* Tips grid */
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.tip{background:var(--white);padding:2rem 1.8rem;cursor:pointer;position:relative;transition:background .25s}
+.tip:hover{background:var(--off)}
+.tip.hidden{display:none}
+.tip-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.9rem;gap:.5rem}
+.tip-tag{display:inline-block;background:rgba(196,154,60,.1);color:var(--gold);font-size:.62rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;padding:.28rem .65rem}
+.tip-toggle{width:26px;height:26px;flex-shrink:0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--muted);transition:background .2s,border-color .2s,color .2s,transform .3s;background:var(--white)}
+.tip.open .tip-toggle{background:var(--gold);border-color:var(--gold);color:var(--white);transform:rotate(45deg)}
+.tip h3{font-family:'EB Garamond',serif;font-size:1.15rem;font-weight:500;line-height:1.3;margin-bottom:.5rem}
+.tip-preview{font-size:.83rem;color:var(--muted);line-height:1.65;font-weight:300}
+.tip-detail{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:.85rem;color:var(--mid);line-height:1.8;font-weight:300}
+.tip.open .tip-detail{max-height:300px}
+.tip-detail-inner{padding-top:.85rem;border-top:1px solid var(--border);margin-top:.85rem}
+.tip-detail ul{padding-left:1.1rem;display:flex;flex-direction:column;gap:.4rem}
+.tip-detail ul li{font-size:.83rem;color:var(--mid);line-height:1.65}
+
+/* TEAM */
+.team{padding:5.5rem 0;background:var(--navy)}
+.team-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.att{cursor:pointer}
+.att-photo{position:relative;overflow:hidden;aspect-ratio:3/4;margin-bottom:1rem}
+/* Avatar placeholder */
+.att-avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:4rem;font-weight:500;color:rgba(255,255,255,.55);transition:color .4s}
+.att:hover .att-avatar{color:var(--gold)}
+.att-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,20,34,.92) 0%,transparent 55%);opacity:0;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:1.3rem}
+.att:hover .att-overlay{opacity:1}
+.att-bio{font-size:.78rem;color:rgba(255,255,255,.72);line-height:1.65;font-weight:300}
+.att-name{font-family:'EB Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--white)}
+.att-role{font-size:.73rem;color:var(--gold);margin-top:.18rem;letter-spacing:.03em}
+
+/* TESTIMONIALS */
+.testimonials{padding:5.5rem 0;background:var(--off)}
+.t-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.t-left{}
+.t-qmark{font-family:'EB Garamond',serif;font-size:7rem;color:var(--gold);line-height:.5;display:block;margin-bottom:2rem}
+.t-quote{font-family:'EB Garamond',serif;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:400;font-style:italic;line-height:1.6;color:var(--text);margin-bottom:2rem;display:none}
+.t-quote.active{display:block}
+.t-author{display:none}
+.t-author.active{display:block}
+.t-aname{font-size:.9rem;font-weight:600;color:var(--text)}
+.t-arole{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.t-ctrls{display:flex;align-items:center;gap:.75rem;margin-top:2rem}
+.t-btn{width:40px;height:40px;border:1px solid var(--border);background:var(--white);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s;color:var(--text)}
+.t-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.t-dots{display:flex;gap:.45rem}
+.tdot{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.15);cursor:pointer;transition:background .2s}
+.tdot.on{background:var(--gold)}
+.t-right{display:flex;flex-direction:column;gap:1rem}
+.t-card{background:var(--white);padding:1.8rem;border-left:3px solid transparent;transition:border-color .25s,background .25s;cursor:pointer}
+.t-card:hover,.t-card.on{border-left-color:var(--gold);background:var(--off2)}
+.t-card-q{font-size:.88rem;color:var(--mid);line-height:1.75;font-style:italic;font-weight:300;margin-bottom:.6rem}
+.t-card-n{font-size:.8rem;font-weight:600;color:var(--text)}
+.t-card-r{font-size:.75rem;color:var(--muted)}
+
+/* PROCESS */
+.process{padding:5.5rem 0;background:var(--navy-dark)}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;border-top:1px solid rgba(255,255,255,.09)}
+.pstep{padding:2.2rem 2rem 2.2rem 0;border-right:1px solid rgba(255,255,255,.06)}
+.pstep:last-child{border-right:none}
+.pstep-n{font-family:'EB Garamond',serif;font-size:.88rem;color:var(--gold);margin-bottom:1.1rem;font-style:italic}
+.pstep h3{font-family:'EB Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--white);margin-bottom:.6rem}
+.pstep p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.8;font-weight:300}
+
+/* FAQ */
+.faq{padding:5.5rem 0;background:var(--off)}
+.faq-layout{display:grid;grid-template-columns:300px 1fr;gap:5rem}
+.faq-side h2{font-family:'EB Garamond',serif;font-size:2.3rem;font-weight:500;margin-bottom:.9rem}
+.faq-side p{font-size:.88rem;color:var(--mid);line-height:1.85;margin-bottom:2rem;font-weight:300}
+.faq-cta-btn{color:var(--gold);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:none;border:none;border-bottom:1px solid var(--gold);padding-bottom:.25rem;cursor:pointer;font-family:'Inter',sans-serif}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;padding:1.35rem 0;background:none;border:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left;gap:1rem}
+.faq-q span:first-child{font-size:.95rem;font-weight:500;color:var(--text);line-height:1.5}
+.faq-ic{width:24px;height:24px;flex-shrink:0;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82rem;color:var(--muted);transition:background .25s,border-color .25s,color .25s,transform .3s}
+.faq-item.open .faq-ic{background:var(--gold);border-color:var(--gold);color:var(--white);transform:rotate(45deg)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-item.open .faq-ans{max-height:280px}
+.faq-ans p{font-size:.87rem;color:var(--mid);line-height:1.85;padding-bottom:1.35rem;font-weight:300}
+
+/* CONTACT */
+.contact{padding:5.5rem 0;background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5.5rem}
+.ci h2{font-family:'EB Garamond',serif;font-size:2.2rem;font-weight:500;margin-bottom:.5rem}
+.ci>p{font-size:.88rem;color:var(--mid);line-height:1.85;margin-bottom:2.2rem;font-weight:300}
+.iblk{margin-bottom:1.5rem}
+.ilabel{font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.28rem}
+.ival{font-size:.93rem;color:var(--text);line-height:1.6}
+.emergency{margin-top:2.2rem;padding:1.3rem 1.5rem;border-left:3px solid var(--gold);background:var(--off)}
+.emergency p{font-size:.82rem;color:var(--mid);line-height:1.75;font-weight:300}
+.emergency strong{color:var(--text)}
+.fcard{background:var(--off);padding:2.4rem}
+.fcard h3{font-family:'EB Garamond',serif;font-size:1.55rem;font-weight:500;margin-bottom:.3rem}
+.fcard>p{font-size:.8rem;color:var(--muted);margin-bottom:2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.15rem}
+.fl{display:block;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:.42rem}
+.fi,.fs,.ft{width:100%;padding:.75rem .9rem;border:1px solid rgba(0,0,0,.12);background:var(--white);font-family:'Inter',sans-serif;font-size:.88rem;color:var(--text);outline:none;transition:border-color .2s;border-radius:0;-webkit-appearance:none}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--gold)}
+.ft{min-height:85px;resize:vertical}
+.fsub{width:100%;padding:.95rem;background:var(--navy);color:var(--white);border:none;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.5rem}
+.fsub:hover{background:var(--gold)}
+.form-ok{display:none;text-align:center;padding:3rem 1rem}
+.form-ok h3{font-family:'EB Garamond',serif;font-size:1.75rem;margin-bottom:.7rem}
+.form-ok p{color:var(--mid);font-size:.88rem;line-height:1.75}
+
+/* FOOTER */
+footer{background:var(--navy-dark);padding:4rem 0 2rem;border-top:1px solid rgba(255,255,255,.05)}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.foot-logo{font-family:'EB Garamond',serif;font-size:1.4rem;color:var(--white);margin-bottom:.85rem}
+.foot-logo span{color:var(--gold);font-style:italic}
+.foot-tag{font-size:.82rem;color:rgba(255,255,255,.32);line-height:1.75;max-width:250px;font-weight:300}
+.foot-col h4{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.62rem}
+.foot-col ul a{font-size:.82rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s}
+.foot-col ul a:hover{color:var(--white)}
+.foot-bot{padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-copy{font-size:.73rem;color:rgba(255,255,255,.2)}
+.foot-soc{display:flex;gap:1.4rem}
+.foot-soc a{font-size:.72rem;color:rgba(255,255,255,.28);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.foot-soc a:hover{color:var(--gold)}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.76);align-items:center;justify-content:center;padding:1.5rem}
+.modal-bg.open{display:flex}
+.modal-box{background:var(--white);width:min(490px,100%);max-height:90vh;overflow-y:auto}
+.modal-head{background:var(--navy);padding:1.8rem 2rem;display:flex;justify-content:space-between;align-items:flex-start}
+.modal-head h2{font-family:'EB Garamond',serif;font-size:1.45rem;color:var(--white);font-weight:500}
+.modal-head p{font-size:.78rem;color:rgba(255,255,255,.42);margin-top:.2rem}
+.modal-x{background:none;border:none;color:rgba(255,255,255,.45);font-size:1.1rem;cursor:pointer;line-height:1;transition:color .2s}
+.modal-x:hover{color:var(--white)}
+.modal-body{padding:2rem}
+.modal-ok{display:none;text-align:center;padding:2.8rem 1.5rem}
+.modal-ok h3{font-family:'EB Garamond',serif;font-size:1.65rem;margin-bottom:.7rem}
+.modal-ok p{color:var(--mid);font-size:.87rem;line-height:1.75}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .nav-links,.nav-btn{display:none}
+  .ham{display:flex}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{gap:3.5rem}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .faq-layout{grid-template-columns:1fr;gap:2.5rem}
+  .contact-grid{gap:3rem}
+  .process-steps{grid-template-columns:repeat(2,1fr)}
+  .pstep{border-right:none;border-bottom:1px solid rgba(255,255,255,.06);padding:2rem 0}
+  .pstep:nth-child(2),.pstep:last-child{border-bottom:none}
+  .t-layout{grid-template-columns:1fr;gap:3rem}
+  .tips-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .wrap{padding:0 1.5rem}
+  .nav-inner{padding:0 1.5rem}
+  .hero-cnt{padding:0 1.5rem}
+  .hero-bar-inner{padding:0 1.5rem;flex-wrap:wrap}
+  .hstat{flex:1 0 50%;border-right:none;border-bottom:1px solid rgba(255,255,255,.07)}
+  .pgrid{grid-template-columns:1fr}
+  .pcard{aspect-ratio:16/9}
+  .pcard-txt{max-height:80px!important;opacity:1!important}
+  .about-grid{grid-template-columns:1fr}
+  .about-badge{right:.5rem;bottom:-1rem}
+  .team-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .tips-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .foot-top{grid-template-columns:1fr;gap:2rem}
+  .foot-bot{flex-direction:column;text-align:center}
+  .form-row{grid-template-columns:1fr}
+  .mob-nav{padding:2rem 1.5rem}
+}
+@media(max-width:480px){
+  .team-grid{grid-template-columns:1fr}
+  .hstat{flex:1 0 100%}
+  .t-layout{gap:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <a class="logo" href="#">REW<span>ENT</span></a>
+    <ul class="nav-links">
+      <li><a href="#apropos">À Propos</a></li>
+      <li><a href="#domaines">Domaines</a></li>
+      <li><a href="#conseils">Conseils Juridiques</a></li>
+      <li><a href="#equipe">Notre Équipe</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-btn" href="#" onclick="openModal();return false;">Prendre Rendez-vous</a>
+    <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<nav class="mob-nav" id="mobNav">
+  <a href="#apropos" onclick="closeMob()">À Propos</a>
+  <a href="#domaines" onclick="closeMob()">Domaines</a>
+  <a href="#conseils" onclick="closeMob()">Conseils Juridiques</a>
+  <a href="#equipe" onclick="closeMob()">Notre Équipe</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="#" class="mcta" onclick="openModal();closeMob();return false;">Prendre Rendez-vous</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-ov"></div>
+  <div class="hero-cnt">
+    <p class="hero-tag">Cabinet d'Avocats d'Excellence &mdash; Depuis 1995</p>
+    <h1>Votre Partenaire<br>en Conseil <em>Juridique.</em></h1>
+    <p class="hero-sub">REWENT est un cabinet d'avocats de premier plan basé à Paris, offrant des conseils juridiques stratégiques aux particuliers et aux entreprises — avec précision, discrétion et résultats.</p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="#" onclick="openModal();return false;">Prendre Rendez-vous</a>
+      <a class="btn-ghost" href="#domaines">Nos Domaines d'Expertise</a>
+    </div>
+  </div>
+  <div class="hero-bar">
+    <div class="hero-bar-inner">
+      <div class="hstat"><div class="hstat-n">98%</div><div class="hstat-l">Taux de succès</div></div>
+      <div class="hstat"><div class="hstat-n">2 400+</div><div class="hstat-l">Clients accompagnés</div></div>
+      <div class="hstat"><div class="hstat-n">30 ans</div><div class="hstat-l">D'expérience</div></div>
+      <div class="hstat"><div class="hstat-n">18</div><div class="hstat-l">Pays partenaires</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINES D'EXPERTISE -->
+<section class="practices" id="domaines">
+  <div class="wrap">
+    <div class="phead">
+      <p class="s-label reveal">Ce que nous faisons</p>
+      <h2 class="s-title reveal">Domaines d'Expertise</h2>
+      <p class="s-sub reveal">Une représentation juridique complète dans chaque domaine qui vous importe. Survolez une carte pour en savoir plus.</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=80" alt="Droit des affaires">
+        <div class="pcard-body">
+          <div class="pcard-title">Droit des Affaires &amp; Commercial</div>
+          <div class="pcard-txt">Fusions-acquisitions, gouvernance, contrats et conformité réglementaire pour les entreprises de toute taille.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?w=700&q=80" alt="Droit pénal">
+        <div class="pcard-body">
+          <div class="pcard-title">Défense Pénale</div>
+          <div class="pcard-txt">Représentation rigoureuse et éthique en procédures pénales — de l'enquête au jugement et en appel.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="Droit immobilier">
+        <div class="pcard-body">
+          <div class="pcard-title">Droit Immobilier</div>
+          <div class="pcard-txt">Acquisition, litiges fonciers, baux et transactions immobilières en France et à l'international.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&q=80" alt="Droit de la famille">
+        <div class="pcard-body">
+          <div class="pcard-title">Droit de la Famille</div>
+          <div class="pcard-txt">Divorce, garde d'enfants, succession, adoption — traités avec compassion et professionnalisme.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=700&q=80" alt="Droit de l'immigration">
+        <div class="pcard-body">
+          <div class="pcard-title">Immigration &amp; Nationalité</div>
+          <div class="pcard-txt">Visas, titres de séjour, permis de travail et demandes de nationalité gérés de A à Z.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+      <div class="pcard reveal">
+        <img class="pcard-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=700&q=80" alt="Propriété intellectuelle">
+        <div class="pcard-body">
+          <div class="pcard-title">Propriété Intellectuelle</div>
+          <div class="pcard-txt">Marques, brevets, droits d'auteur et secrets commerciaux — protégez vos innovations et créations.</div>
+          <div class="pcard-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section class="about" id="apropos">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img class="about-img" src="images/pic.png" alt="Cabinet REWENT">
+        <div class="about-badge"><div class="badge-n">30+</div><div class="badge-l">Ans d'exercice</div></div>
+      </div>
+      <div class="about-txt reveal">
+        <p class="s-label">Qui sommes-nous</p>
+        <h2 class="s-title" style="margin-bottom:1.4rem">Des Décennies de<br>Maîtrise Juridique.</h2>
+        <p>REWENT est l'un des cabinets d'avocats les plus respectés en France, basé à Paris. Nous accompagnons les multinationales, les organismes publics, les ONG et les particuliers avec une expertise locale approfondie doublée d'une perspective internationale.</p>
+        <p>Nos avocats ont été formés dans les meilleures institutions de France, d'Europe et d'Afrique. Nous ne pratiquons pas simplement le droit — nous le façonnons.</p>
+        <div class="about-rule"></div>
+        <div class="about-feats">
+          <div class="afeat">
+            <div class="afeat-ic"><svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/></svg></div>
+            <div><h4>Éthique par Nature</h4><p>Chaque dossier est régi par notre code de déontologie strict et notre principe « client d'abord ».</p></div>
+          </div>
+          <div class="afeat">
+            <div class="afeat-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+            <div><h4>Présence Pan-Africaine</h4><p>Réseau de partenaires dans 18 pays africains pour une coordination transfrontalière sans faille.</p></div>
+          </div>
+          <div class="afeat">
+            <div class="afeat-ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <div><h4>Confidentialité Absolue</h4><p>Le secret professionnel est sacré chez nous. Vos dossiers restent strictement confidentiels.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSEILS JURIDIQUES — INTERACTIF -->
+<section class="tips" id="conseils">
+  <div class="wrap">
+    <div class="tips-head">
+      <p class="s-label reveal">Connaissez Vos Droits</p>
+      <h2 class="s-title reveal">Conseils Juridiques Essentiels</h2>
+      <p class="s-sub reveal">Filtrez par thème et cliquez sur une fiche pour développer les détails pratiques.</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="tips-filters reveal">
+      <button class="tfilter active" data-cat="all" onclick="filterTips(this,'all')">Tous</button>
+      <button class="tfilter" data-cat="contrats" onclick="filterTips(this,'contrats')">Contrats</button>
+      <button class="tfilter" data-cat="penal" onclick="filterTips(this,'penal')">Droit Pénal</button>
+      <button class="tfilter" data-cat="travail" onclick="filterTips(this,'travail')">Droit du Travail</button>
+      <button class="tfilter" data-cat="famille" onclick="filterTips(this,'famille')">Famille</button>
+      <button class="tfilter" data-cat="immo" onclick="filterTips(this,'immo')">Immobilier</button>
+      <button class="tfilter" data-cat="general" onclick="filterTips(this,'general')">Général</button>
+    </div>
+
+    <div class="tips-grid" id="tipsGrid">
+
+      <!-- 1 -->
+      <div class="tip" data-cat="contrats" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Contrats</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Mettez Toujours Tout par Écrit</h3>
+        <p class="tip-preview">Les accords verbaux sont souvent inopposables devant les tribunaux.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Qu'il s'agisse d'un prêt, d'un accord commercial ou d'une location — documentez tout par contrat signé. Un écrit protège toutes les parties et garantit la clarté en cas de litige.</p>
+          <ul>
+            <li>Faites rédiger ou relire tout contrat important par un avocat</li>
+            <li>Conservez tous les originaux signés en lieu sûr</li>
+            <li>Notariez les actes importants pour leur conférer date certaine</li>
+            <li>Méfiez-vous des contrats rédigés en langue étrangère sans traduction</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 2 -->
+      <div class="tip" data-cat="penal" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Droit Pénal</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Votre Droit au Silence</h3>
+        <p class="tip-preview">Vous avez le droit de ne pas vous incriminer lors de toute audition.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>En garde à vue, vous avez le droit de garder le silence et d'être assisté par un avocat dès le début de la procédure. Toute déclaration peut être utilisée contre vous.</p>
+          <ul>
+            <li>Demandez immédiatement la présence de votre avocat</li>
+            <li>Ne signez aucun document sans avoir consulté un avocat</li>
+            <li>Retenez votre droit à un interprète si nécessaire</li>
+            <li>Prenez note de l'heure et des conditions de votre interpellation</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 3 -->
+      <div class="tip" data-cat="travail" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Droit du Travail</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Connaissez Vos Droits Salariaux</h3>
+        <p class="tip-preview">Un licenciement sans cause réelle et sérieuse est illégal en France.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Votre employeur ne peut pas vous licencier sans motif légitime et procédure légale. Vous bénéficiez du droit à un salaire équitable, à des conditions de travail sûres et à une protection contre la discrimination.</p>
+          <ul>
+            <li>Conservez une copie de votre contrat de travail et bulletins de paie</li>
+            <li>Toute modification substantielle du contrat requiert votre accord écrit</li>
+            <li>En cas de licenciement, vous avez droit à un entretien préalable</li>
+            <li>Le harcèlement moral ou sexuel est punissable pénalement</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 4 -->
+      <div class="tip" data-cat="famille" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Famille</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Rédigez Votre Testament Tôt</h3>
+        <p class="tip-preview">Un testament garantit que vos biens seront distribués selon vos volontés.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Sans testament, la loi française détermine la répartition de votre succession selon un ordre légal strict qui peut ne pas refléter vos souhaits. Un testament notarié protège vos héritiers.</p>
+          <ul>
+            <li>Le testament olographe doit être entièrement écrit, daté et signé de votre main</li>
+            <li>Le testament notarié offre une sécurité juridique maximale</li>
+            <li>Pensez à la donation-partage pour anticiper votre succession</li>
+            <li>Mettez à jour votre testament après tout événement familial majeur</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 5 -->
+      <div class="tip" data-cat="immo" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Immobilier</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Vérifiez Avant d'Acheter</h3>
+        <p class="tip-preview">La diligence préalable est essentielle avant tout achat immobilier.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Avant d'acquérir un bien, vérifiez systématiquement l'état hypothécaire, les servitudes, les diagnostics obligatoires et l'absence de litiges fonciers pour éviter des surprises coûteuses.</p>
+          <ul>
+            <li>Consultez le cadastre et le bureau des hypothèques</li>
+            <li>Exigez tous les diagnostics techniques obligatoires (DPE, amiante, plomb…)</li>
+            <li>Vérifiez les règles d'urbanisme applicables au bien</li>
+            <li>Faites relire le compromis de vente par un avocat avant de signer</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 6 -->
+      <div class="tip" data-cat="general" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Général</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Ne Signez Jamais Sous Pression</h3>
+        <p class="tip-preview">Prenez toujours le temps de lire et de comprendre ce que vous signez.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Un document signé vous engage juridiquement. Refusez toute pression pour signer dans l'urgence et faites relire tout acte important par un professionnel du droit.</p>
+          <ul>
+            <li>Le délai de réflexion légal est de 10 jours pour un achat immobilier</li>
+            <li>Un contrat obtenu par dol ou violence peut être annulé</li>
+            <li>Conservez toujours une copie de tout document signé</li>
+            <li>En cas de doute, la consultation d'un avocat est toujours préférable</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 7 -->
+      <div class="tip" data-cat="contrats" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Contrats</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Comprenez les Clauses Abusives</h3>
+        <p class="tip-preview">Certaines clauses contractuelles peuvent être nulles de plein droit.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>En droit français, les clauses créant un déséquilibre significatif entre les parties dans les contrats de consommation ou les contrats d'adhésion sont réputées non écrites.</p>
+          <ul>
+            <li>Les clauses pénales excessives peuvent être réduites par le juge</li>
+            <li>Méfiez-vous des clauses limitatives de responsabilité</li>
+            <li>Les clauses d'arbitrage doivent être expressément acceptées</li>
+            <li>En B2C, la Commission des clauses abusives publie des recommandations utiles</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 8 -->
+      <div class="tip" data-cat="travail" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Droit du Travail</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Période d'Essai : Vos Droits</h3>
+        <p class="tip-preview">La rupture de période d'essai obéit à des règles strictes.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Même pendant la période d'essai, la rupture du contrat doit respecter un délai de prévenance et ne peut pas être discriminatoire ou abusive.</p>
+          <ul>
+            <li>Le délai de prévenance varie de 24h à 1 mois selon la durée de présence</li>
+            <li>Une rupture motivée par une raison discriminatoire est nulle</li>
+            <li>Vous conservez vos droits à congés payés acquis</li>
+            <li>La période d'essai ne peut être renouvelée qu'une fois et avec votre accord</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 9 -->
+      <div class="tip" data-cat="penal" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Droit Pénal</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Présomption d'Innocence</h3>
+        <p class="tip-preview">Tout accusé est présumé innocent jusqu'à preuve du contraire.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>La présomption d'innocence est un principe constitutionnel en France. Sa violation engage la responsabilité civile de son auteur. Vous avez le droit de vous défendre efficacement.</p>
+          <ul>
+            <li>Ne faites aucune déclaration publique sur une affaire en cours</li>
+            <li>Contestez toute détention provisoire injustifiée devant le JLD</li>
+            <li>Vous pouvez demander la mise en liberté à tout moment</li>
+            <li>Tout accusé a droit à un procès équitable dans un délai raisonnable</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 10 -->
+      <div class="tip" data-cat="famille" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Famille</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Divorce : Choisissez la Bonne Procédure</h3>
+        <p class="tip-preview">Il existe plusieurs formes de divorce en droit français, aux conséquences différentes.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>Le divorce par consentement mutuel, le divorce pour faute, le divorce pour altération définitive du lien conjugal — chaque procédure a ses avantages et implications patrimoniales.</p>
+          <ul>
+            <li>Le divorce par consentement mutuel peut se faire chez le notaire sans juge</li>
+            <li>La prestation compensatoire vise à compenser la disparité de niveau de vie</li>
+            <li>La garde des enfants est fixée dans l'intérêt supérieur de l'enfant</li>
+            <li>Anticipez la liquidation du régime matrimonial avec un notaire</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 11 -->
+      <div class="tip" data-cat="immo" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Immobilier</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Droits du Locataire en France</h3>
+        <p class="tip-preview">La loi Alur protège fortement les locataires face aux bailleurs.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>En tant que locataire, vous bénéficiez de nombreuses protections légales : encadrement des loyers dans certaines villes, interdiction des clauses abusives, droit à un logement décent.</p>
+          <ul>
+            <li>Le dépôt de garantie ne peut excéder 1 mois de loyer hors charges en non-meublé</li>
+            <li>Tout congé du bailleur doit respecter un préavis de 6 mois minimum</li>
+            <li>Un état des lieux contradictoire doit être dressé à l'entrée et à la sortie</li>
+            <li>Les réparations locatives sont limitativement définies par décret</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <!-- 12 -->
+      <div class="tip" data-cat="general" onclick="toggleTip(this)">
+        <div class="tip-top">
+          <span class="tip-tag">Général</span>
+          <span class="tip-toggle">+</span>
+        </div>
+        <h3>Accès à l'Aide Juridictionnelle</h3>
+        <p class="tip-preview">Si vos ressources sont insuffisantes, l'État peut financer votre avocat.</p>
+        <div class="tip-detail"><div class="tip-detail-inner">
+          <p>L'aide juridictionnelle permet aux personnes aux ressources modestes de bénéficier d'une prise en charge totale ou partielle des honoraires d'avocat par l'État français.</p>
+          <ul>
+            <li>La demande se dépose au bureau d'aide juridictionnelle du tribunal compétent</li>
+            <li>Elle est accordée en fonction des revenus et du patrimoine du demandeur</li>
+            <li>Elle couvre également les frais de procédure et d'expertise</li>
+            <li>REWENT accompagne ses clients dans ces démarches administratives</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div><!-- /tips-grid -->
+  </div>
+</section>
+
+<!-- ÉQUIPE -->
+<section class="team" id="equipe">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <p class="s-label reveal">L'Équipe</p>
+        <h2 class="s-title w reveal">Nos Avocats</h2>
+      </div>
+      <p class="s-sub w reveal" style="max-width:280px">Des professionnels primés dédiés à la précision et à votre meilleur résultat.</p>
+    </div>
+    <div class="team-grid">
+
+      <!-- Attorney 1 — initials avatar -->
+      <div class="att reveal">
+        <div class="att-photo" style="background:linear-gradient(135deg,#1a3a5c,#0f2035)">
+          <div class="att-avatar">JP</div>
+          <div class="att-overlay"><p class="att-bio">Spécialiste des fusions-acquisitions transfrontalières et du droit des sociétés en France et en Afrique subsaharienne.</p></div>
+        </div>
+        <div class="att-name">Jean-Pierre</div>
+        <div class="att-role">Associé Gérant — Droit des Affaires</div>
+      </div>
+
+      <!-- Attorney 2 -->
+      <div class="att reveal">
+        <div class="att-photo" style="background:linear-gradient(135deg,#2a1a3c,#1a0f28)">
+          <div class="att-avatar">AS</div>
+          <div class="att-overlay"><p class="att-bio">Ancienne procureure avec un taux d'acquittement de 96%. Avocate pénaliste de référence.</p></div>
+        </div>
+        <div class="att-name">Amina Stessy</div>
+        <div class="att-role">Associée — Défense Pénale</div>
+      </div>
+
+      <!-- Attorney 3 -->
+      <div class="att reveal">
+        <div class="att-photo" style="background:linear-gradient(135deg,#1a3a2c,#0f2820)">
+          <div class="att-avatar">DM</div>
+          <div class="att-overlay"><p class="att-bio">Expert en transactions immobilières complexes, litiges fonciers et droit de l'urbanisme.</p></div>
+        </div>
+        <div class="att-name">David Moise</div>
+        <div class="att-role">Collaborateur Senior — Droit Immobilier</div>
+      </div>
+
+      <!-- Attorney 4 -->
+      <div class="att reveal">
+        <div class="att-photo" style="background:linear-gradient(135deg,#3a2a1a,#281a0f)">
+          <div class="att-avatar">MC</div>
+          <div class="att-overlay"><p class="att-bio">Avocate engagée en droit de la famille et en immigration pour les particuliers et expatriés en Europe.</p></div>
+        </div>
+        <div class="att-name">Marie Claire</div>
+        <div class="att-role">Collaboratrice — Famille &amp; Immigration</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials">
+  <div class="wrap">
+    <p class="s-label reveal">Paroles de Clients</p>
+    <div class="t-layout">
+      <div class="t-left">
+        <span class="t-qmark">&ldquo;</span>
+        <div class="t-quote active" id="tq0">« REWENT a géré notre acquisition avec une précision remarquable. L'équipe a surmonté chaque obstacle réglementaire sans délai. Vraiment exceptionnel. »</div>
+        <div class="t-quote" id="tq1">« Quand mon dossier de garde semblait perdu, REWENT s'est battu sans relâche. Mes enfants sont revenus. Je le dois entièrement à cette équipe. »</div>
+        <div class="t-quote" id="tq2">« Faire face à des accusations était l'épreuve la plus terrifiante de ma vie. REWENT a démantelé le dossier de l'accusation pièce par pièce. J'ai été acquitté. »</div>
+        <div class="t-quote" id="tq3">« L'équipe immigration a obtenu mon titre de séjour et mon permis de travail en un temps record. Professionnel, efficace, toujours joignable. »</div>
+        <div class="t-author active" id="ta0"><div class="t-aname">Robert Kamana</div><div class="t-arole">PDG, Kigali Investment Group</div></div>
+        <div class="t-author" id="ta1"><div class="t-aname">Marie Cyuzuzo</div><div class="t-arole">Paris, France</div></div>
+        <div class="t-author" id="ta2"><div class="t-aname">Emmanuel Ndagijimana</div><div class="t-arole">Chef d'entreprise, Lyon</div></div>
+        <div class="t-author" id="ta3"><div class="t-aname">Sarah Mitchell</div><div class="t-arole">Expatriée professionnelle, Paris</div></div>
+        <div class="t-ctrls">
+          <button class="t-btn" onclick="tPrev()" aria-label="Précédent">&#8592;</button>
+          <button class="t-btn" onclick="tNext()" aria-label="Suivant">&#8594;</button>
+          <div class="t-dots" id="tDots"></div>
+        </div>
+      </div>
+      <div class="t-right">
+        <div class="t-card on" onclick="goT(0)">
+          <p class="t-card-q">« ...une précision remarquable, chaque obstacle surmonté sans délai... »</p>
+          <div class="t-card-n">Robert Kamana</div>
+          <div class="t-card-r">PDG, Kigali Investment Group</div>
+        </div>
+        <div class="t-card" onclick="goT(1)">
+          <p class="t-card-q">« ...s'est battu sans relâche, mes enfants sont revenus... »</p>
+          <div class="t-card-n">Marie Cyuzuzo</div>
+          <div class="t-card-r">Paris, France</div>
+        </div>
+        <div class="t-card" onclick="goT(2)">
+          <p class="t-card-q">« ...a démantelé le dossier de l'accusation pièce par pièce... »</p>
+          <div class="t-card-n">Emmanuel Ndagijimana</div>
+          <div class="t-card-r">Chef d'entreprise, Lyon</div>
+        </div>
+        <div class="t-card" onclick="goT(3)">
+          <p class="t-card-q">« ...titre de séjour obtenu en un temps record, toujours joignable... »</p>
+          <div class="t-card-n">Sarah Mitchell</div>
+          <div class="t-card-r">Expatriée professionnelle, Paris</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSUS -->
+<section class="process">
+  <div class="wrap">
+    <p class="s-label reveal">Comment nous travaillons</p>
+    <h2 class="s-title w reveal">Votre Parcours avec REWENT</h2>
+    <div class="process-steps reveal">
+      <div class="pstep">
+        <div class="pstep-n">Étape I</div>
+        <h3>Consultation Initiale</h3>
+        <p>Un entretien confidentiel pour comprendre votre situation, évaluer vos besoins juridiques et définir la marche à suivre — sans engagement.</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-n">Étape II</div>
+        <h3>Analyse du Dossier</h3>
+        <p>Recherches approfondies et due diligence pour construire la stratégie la plus solide avant toute action en votre nom.</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-n">Étape III</div>
+        <h3>Stratégie Juridique</h3>
+        <p>Une approche sur mesure, élaborée précisément pour vos circonstances, vos objectifs et votre tolérance au risque. Jamais standardisée.</p>
+      </div>
+      <div class="pstep">
+        <div class="pstep-n">Étape IV</div>
+        <h3>Résolution</h3>
+        <p>Négociation, médiation ou contentieux — nous poursuivons votre issue avec un engagement total jusqu'à ce que justice soit rendue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="faq-side reveal">
+        <p class="s-label">FAQ</p>
+        <h2>Questions Fréquentes</h2>
+        <p>Vous ne trouvez pas la réponse que vous cherchez ? Notre équipe est disponible du lundi au samedi pour vous répondre directement.</p>
+        <button class="faq-cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Nous Contacter &rarr;</button>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Comment prendre rendez-vous avec REWENT ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>Utilisez le bouton « Prendre Rendez-vous » sur cette page, appelez le +33 1 00 00 00 00, ou écrivez à contact@rewent.fr. Nous répondons sous 24 heures pour confirmer votre consultation.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Quel est le coût d'une première consultation ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>La première consultation est offerte pour la plupart de nos domaines. Pour les dossiers complexes nécessitant une recherche préalable, des honoraires modestes peuvent s'appliquer — notre équipe vous en informera avant l'entretien.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Mes informations sont-elles confidentielles ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>Absolument. Le secret professionnel de l'avocat est la pierre angulaire de notre exercice. Toutes vos communications et vos documents sont strictement protégés par la déontologie professionnelle et le droit français.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Traitez-vous des dossiers hors de France ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>Oui. Grâce à notre réseau de partenaires pan-africains dans 18 pays, nous traitons les dossiers transfrontaliers, l'arbitrage international et les affaires régionales avec une coordination sans faille.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Comment sont structurés les honoraires ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>Nous proposons des honoraires horaires, des forfaits pour les prestations définies, et dans certains cas des honoraires de résultat. Une convention d'honoraires transparente est établie avant tout commencement de mission.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)"><span>Puis-je joindre un avocat en urgence ?</span><span class="faq-ic">+</span></button>
+          <div class="faq-ans"><p>Oui. Pour les urgences, appelez le +33 1 00 00 00 00 en précisant l'urgence. Notre ligne d'urgence 24h/24 pour les gardes à vue, injonctions et urgences est le +33 6 00 00 00 01.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="ci reveal">
+        <p class="s-label">Nous Contacter</p>
+        <h2>Prendre Rendez-vous</h2>
+        <p>Votre première étape vers une résolution. Notre équipe confirmera votre consultation sous 24 heures.</p>
+        <div class="iblk"><div class="ilabel">Adresse</div><div class="ival">12 Avenue Montaigne, 75008 Paris, France</div></div>
+        <div class="iblk"><div class="ilabel">Téléphone</div><div class="ival">+33 1 00 00 00 00</div></div>
+        <div class="iblk"><div class="ilabel">Email</div><div class="ival">contact@rewent.fr</div></div>
+        <div class="iblk"><div class="ilabel">Horaires d'ouverture</div><div class="ival">Lundi – Vendredi : 8h00 – 18h00<br>Samedi : 9h00 – 13h00</div></div>
+        <div class="emergency">
+          <p><strong>Ligne d'urgence 24h/24</strong><br>Pour les gardes à vue et urgences : <strong>+33 6 00 00 00 01</strong></p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="fcard">
+          <h3>Demande de Consultation</h3>
+          <p>Toutes les informations restent strictement confidentielles.</p>
+          <div id="mainForm">
+            <div class="form-row">
+              <div class="fg"><label class="fl">Prénom</label><input type="text" class="fi" placeholder="Jean"></div>
+              <div class="fg"><label class="fl">Nom</label><input type="text" class="fi" placeholder="Dupont"></div>
+            </div>
+            <div class="fg"><label class="fl">Adresse email</label><input type="email" class="fi" placeholder="vous@email.com"></div>
+            <div class="fg"><label class="fl">Téléphone</label><input type="tel" class="fi" placeholder="+33 6 XX XX XX XX"></div>
+            <div class="fg">
+              <label class="fl">Domaine concerné</label>
+              <select class="fs">
+                <option value="">Sélectionnez un domaine...</option>
+                <option>Droit des Affaires &amp; Commercial</option>
+                <option>Défense Pénale</option>
+                <option>Droit Immobilier</option>
+                <option>Droit de la Famille</option>
+                <option>Immigration &amp; Nationalité</option>
+                <option>Propriété Intellectuelle</option>
+                <option>Droit du Travail</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="fg"><label class="fl">Date souhaitée</label><input type="date" class="fi"></div>
+              <div class="fg">
+                <label class="fl">Heure souhaitée</label>
+                <select class="fs">
+                  <option>8h00</option><option>9h00</option><option>10h00</option>
+                  <option>11h00</option><option>14h00</option><option>15h00</option>
+                  <option>16h00</option><option>17h00</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label class="fl">Description brève de votre situation</label><textarea class="ft" placeholder="Décrivez brièvement votre dossier..."></textarea></div>
+            <button class="fsub" onclick="submitMain()">Envoyer la Demande &rarr;</button>
+          </div>
+          <div class="form-ok" id="mainOk">
+            <h3>Demande Reçue</h3>
+            <p>Merci. Notre équipe vous contactera dans les 24 heures pour confirmer votre consultation chez REWENT.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo">REW<span>ENT</span></div>
+        <p class="foot-tag">Conseils juridiques d'excellence pour particuliers et entreprises — avec précision, intégrité et résultats.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Domaines</h4>
+        <ul>
+          <li><a href="#">Droit des Affaires</a></li>
+          <li><a href="#">Défense Pénale</a></li>
+          <li><a href="#">Droit de la Famille</a></li>
+          <li><a href="#">Droit Immobilier</a></li>
+          <li><a href="#">Immigration</a></li>
+          <li><a href="#">Propriété Intellectuelle</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Cabinet</h4>
+        <ul>
+          <li><a href="#">À Propos</a></li>
+          <li><a href="#">Nos Avocats</a></li>
+          <li><a href="#">Études de Cas</a></li>
+          <li><a href="#">Carrières</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Mentions Légales</h4>
+        <ul>
+          <li><a href="#">Politique de Confidentialité</a></li>
+          <li><a href="#">Conditions Générales</a></li>
+          <li><a href="#">Mentions Légales</a></li>
+          <li><a href="#">Gestion des Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy">&copy; 2025 REWENT Cabinet d'Avocats. Tous droits réservés. Inscrit au Barreau de Paris.</div>
+      <div class="foot-soc">
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <h2>Prendre Rendez-vous</h2>
+        <p>Confidentiel &middot; Sans engagement &middot; Première consultation offerte</p>
+      </div>
+      <button class="modal-x" onclick="closeModal()" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="modal-body" id="modalForm">
+      <div class="form-row">
+        <div class="fg"><label class="fl">Prénom</label><input type="text" class="fi" placeholder="Jean"></div>
+        <div class="fg"><label class="fl">Nom</label><input type="text" class="fi" placeholder="Dupont"></div>
+      </div>
+      <div class="fg"><label class="fl">Email</label><input type="email" class="fi" placeholder="vous@email.com"></div>
+      <div class="fg"><label class="fl">Téléphone</label><input type="tel" class="fi" placeholder="+33 6 XX XX XX XX"></div>
+      <div class="fg">
+        <label class="fl">Domaine concerné</label>
+        <select class="fs">
+          <option value="">Sélectionnez...</option>
+          <option>Droit des Affaires &amp; Commercial</option>
+          <option>Défense Pénale</option>
+          <option>Droit Immobilier</option>
+          <option>Droit de la Famille</option>
+          <option>Immigration &amp; Nationalité</option>
+          <option>Propriété Intellectuelle</option>
+          <option>Droit du Travail</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Date souhaitée</label><input type="date" class="fi"></div>
+      <button class="fsub" onclick="submitModal()">Confirmer le Rendez-vous &rarr;</button>
+    </div>
+    <div class="modal-ok" id="modalOk">
+      <h3>Rendez-vous Confirmé</h3>
+      <p>Notre équipe vous contactera dans les 24 heures pour confirmer votre consultation chez REWENT.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// NAV
+const ham = document.getElementById('ham');
+const mobNav = document.getElementById('mobNav');
+ham.addEventListener('click', () => {
+  const o = mobNav.classList.toggle('show');
+  ham.classList.toggle('open', o);
+  document.body.style.overflow = o ? 'hidden' : '';
+});
+function closeMob() {
+  mobNav.classList.remove('show');
+  ham.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// REVEAL
+const ro = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+// TIPS — TOGGLE INDIVIDUAL
+function toggleTip(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.tip').forEach(t => t.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// TIPS — FILTER
+function filterTips(btn, cat) {
+  document.querySelectorAll('.tfilter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tip').forEach(tip => {
+    if (cat === 'all' || tip.dataset.cat === cat) {
+      tip.classList.remove('hidden');
+    } else {
+      tip.classList.add('hidden');
+      tip.classList.remove('open');
+    }
+  });
+}
+
+// TESTIMONIALS
+const tQuotes = document.querySelectorAll('.t-quote');
+const tAuthors = document.querySelectorAll('.t-author');
+const tCards = document.querySelectorAll('.t-card');
+const tDotsEl = document.getElementById('tDots');
+let tCur = 0;
+tQuotes.forEach((_,i) => {
+  const d = document.createElement('div');
+  d.className = 'tdot' + (i===0?' on':'');
+  d.onclick = () => goT(i);
+  tDotsEl.appendChild(d);
+});
+function goT(n) {
+  tQuotes[tCur].classList.remove('active');
+  tAuthors[tCur].classList.remove('active');
+  tCards[tCur].classList.remove('on');
+  document.querySelectorAll('.tdot')[tCur].classList.remove('on');
+  tCur = (n + tQuotes.length) % tQuotes.length;
+  tQuotes[tCur].classList.add('active');
+  tAuthors[tCur].classList.add('active');
+  tCards[tCur].classList.add('on');
+  document.querySelectorAll('.tdot')[tCur].classList.add('on');
+}
+function tNext(){goT(tCur+1)}
+function tPrev(){goT(tCur-1)}
+setInterval(tNext, 6500);
+tCards.forEach((c,i) => c.addEventListener('click', () => goT(i)));
+
+// FAQ
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const was = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!was) item.classList.add('open');
+}
+
+// MODAL
+function openModal() {
+  document.getElementById('modalBg').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalBg').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('modalBg').addEventListener('click', e => {
+  if (e.target === document.getElementById('modalBg')) closeModal();
+});
+function submitModal() {
+  document.getElementById('modalForm').style.display = 'none';
+  document.getElementById('modalOk').style.display = 'block';
+  setTimeout(closeModal, 3000);
+}
+function submitMain() {
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('mainOk').style.display = 'block';
+}
+</script>
+</body>
+</html>
